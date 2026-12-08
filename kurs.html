@@ -3857,6 +3857,8 @@ var KursUI = (function () {
   function banners() {
     var out = [], sb = SEM.banner();
     if (sb) out.push(sb);
+    /* зачёт семестра 2: отдельная страница zachet.html, плашка до 22.12.2026 */
+    try { if ((Number(window.localStorage.getItem(KEY + '.semester')) || 0) >= 2 && Date.now() < Date.UTC(2026, 11, 22)) out.push(h('a', {class: 'note tap', href: 'zachet.html', style: 'display:block;text-decoration:none'}, 'Зачёт по китайскому 14.12 и 21.12: темы, письменная часть, критерии →')); } catch (e) {}
     if (G.note) out.push(h('div', {class: 'note ok', role: 'status'}, G.note));
     if (storeBad()) out.push(h('div', {class: 'note warn'}, 'Этот браузер не сохраняет прогресс. В конце занятия сохрани файл прогресса.'));
     if (G.demo ? G.dflag.newer : G.newer) out.push(h('div', {class: 'note warn'}, 'Прогресс от более новой версии, работаю без записи.'));

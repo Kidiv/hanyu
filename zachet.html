@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Зачёт по китайскому</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1f23;--dim:#69707a;--line:#e3dfd6;--acc:#c8462b;--acc2:#2f6f5e;--chip:#efebe3;--good:#2f7d4f;--bad:#b3402a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181c;--card:#212329;--ink:#eceae5;--dim:#9aa1ab;--line:#33363e;--acc:#ff7a5c;--acc2:#7fd1b9;--chip:#2b2e36;--good:#7fe08f;--bad:#ff8a73}}
+:root[data-theme="dark"]{--bg:#17181c;--card:#212329;--ink:#eceae5;--dim:#9aa1ab;--line:#33363e;--acc:#ff7a5c;--acc2:#7fd1b9;--chip:#2b2e36;--good:#7fe08f;--bad:#ff8a73}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hz{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:10px;padding:10px 16px 6px;max-width:860px;margin:0 auto}
+.top h1{font-size:18px;margin:0;flex:1}
+.top a{color:var(--acc2);font-size:14px;text-decoration:none}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 16px 10px;max-width:860px;margin:0 auto;scrollbar-width:none}
+nav button{flex:none;border:0;border-radius:999px;padding:7px 14px;background:var(--chip);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+nav button.on{background:var(--acc);color:#fff}
+main{max-width:860px;margin:0 auto;padding:14px 16px 80px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+h2{font-size:20px;margin:6px 0 10px}h3{font-size:17px;margin:4px 0 8px}
+.cap{color:var(--dim);font-size:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.ctl label,.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.sm{padding:4px 10px;font-size:13px}
+.topic>summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:baseline}
+.topic>summary::-webkit-details-marker{display:none}
+.topic>summary .n{color:var(--acc);font-weight:700}
+.topic>summary .t{font-weight:600}
+.topic>summary .q{display:block;font-size:15px;color:var(--dim)}
+.ph{border-top:1px solid var(--line);padding:12px 0}
+.ph:first-of-type{border-top:0}
+.row{display:flex;gap:10px;align-items:flex-start}
+.num{color:var(--dim);font-size:13px;min-width:22px;padding-top:6px}
+.zh{font-size:24px;line-height:1.35;cursor:pointer}
+.py{color:var(--acc2);font-size:15px}
+.ru{font-size:15px}
+.tag{display:inline-block;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:middle}
+.say{flex:none;border:0;background:var(--chip);color:var(--ink);border-radius:50%;width:38px;height:38px;font-size:15px;cursor:pointer}
+details.more{margin-top:6px}details.more>summary{color:var(--dim);font-size:13px;cursor:pointer}
+details.more div{font-size:14px;margin-top:4px}
+.hidepy .py{display:none}.hideru .ru{display:none}
+.recall .ph .zh,.recall .ph .py{visibility:hidden}
+.recall .ph.open .zh,.recall .ph.open .py{visibility:visible}
+.recall .ph .ru{display:block!important;font-size:16px}
+.qa{margin-top:10px}.qa .q{margin-top:8px}.qa .a{color:var(--dim);font-size:15px}
+.item{border-top:1px solid var(--line);padding:12px 0}
+.item:first-child{border-top:0}
+.prompt{font-size:17px}
+.ans{display:none;margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--chip)}
+.item.show .ans{display:block}
+.src{color:var(--dim);font-size:12px}
+.mark{display:none;gap:8px;margin-top:8px}.item.show .mark{display:flex}
+.item.ok{box-shadow:inset 3px 0 0 var(--good)}.item.no{box-shadow:inset 3px 0 0 var(--bad)}
+.score{font-weight:600}
+.ear .prompt .pyq{filter:blur(6px)}
+.md table{border-collapse:collapse;width:100%;font-size:14px}
+.md td,.md th{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}
+.md th{color:var(--dim);font-weight:600}
+.md td:first-child{font-size:20px;font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;white-space:nowrap}
+.md h3{margin-top:16px}.md ul{padding-left:20px}
+.tablewrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>Зачёт по китайскому · семестр 2</h1><a href="kurs.html">Курс</a><a href="index.html">Тренажёр</a></div>
+  <nav id="nav">
+    <button data-s="info">Зачёт</button><button data-s="topics">Темы</button><button data-s="write">Письмо</button><button data-s="gram">Конструкции</button><button data-s="words">Слова</button>
+  </nav>
+</header>
+<main>
+<section id="s-info">
+  <div class="card">
+    <h2>Когда и как</h2>
+    <ul>
+      <li><b>14.12 и 21.12, 16:30</b>, Гулева. Кто в какой день, смотри распределение в чате «3 курс ИН. ЯЗ 2026» от 06.12.</li>
+      <li>Обе части в один день, на одной паре: сначала письменная у своего преподавателя (20 минут), сразу после неё устная комиссии.</li>
+      <li>Материал: уроки 9-11. Урок 12 и тема «день рождения» в зачёт не входят.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Критерии</h2>
+    <p class="cap">«Критерии зимнего семестра 2026», раздел «Китайский язык».</p>
+    <h3>Письменная часть, 70 баллов</h3>
+    <ul>
+      <li>5 предложений: преподаватель читает 2-3 раза, пишешь иероглифами (на пересдаче давали пиньинем).</li>
+      <li>5 предложений перевести с русского.</li>
+      <li>По 7 баллов за предложение. Предложения на 10-15 иероглифов. Пиньинь вместо иероглифа считается ошибкой.</li>
+    </ul>
+    <h3>Устная часть, 30 баллов</h3>
+    <ul>
+      <li>Ответ по теме, до 20: содержание 4, лексика 4, грамматика 3, связность 3, беглость 2, произношение 2, уместность 2.</li>
+      <li>Чтение и перевод незнакомого текста, до 10.</li>
+    </ul>
+    <p><b>Зачтено от 60 баллов.</b></p>
+  </div>
+  <div class="card">
+    <h2>Как готовиться здесь</h2>
+    <ol>
+      <li>«Темы»: сначала общие фразы, потом семь тем. Кнопка ▶ читает фразу, режим «Вспомни» прячет китайский: смотришь на перевод, говоришь сам, нажимаешь на фразу и сверяешь.</li>
+      <li>«Письмо»: два варианта по 5 + 5 из тетради уроков 9-11, листов преподавателя и самостоятельной. Пиши на бумаге, потом открывай ответ и отмечай.</li>
+      <li>«Конструкции» и «Слова»: всё, что нужно для этих предложений.</li>
+    </ol>
+    <p class="cap">Озвучка идёт голосом браузера. Если звука нет, открой страницу в Chrome или Edge.</p>
+  </div>
+</section>
+
+<section id="s-topics">
+  <div class="ctl">
+    <label><input type="checkbox" id="opt-py" checked> пиньинь</label>
+    <label><input type="checkbox" id="opt-ru" checked> перевод</label>
+    <label><input type="checkbox" id="opt-recall"> вспомни</label>
+  </div>
+  <p class="cap">Рассказы составлены от лица студента психфака. Где стоит «проверь», подставь свои данные.</p>
+  <div id="topics"></div>
+</section>
+
+<section id="s-write">
+  <div class="ctl" id="vars"></div>
+  <div class="ctl">
+    <label><input type="checkbox" id="opt-ear"> на слух (пиньинь размыт, нажми ▶)</label>
+  </div>
+  <div class="card"><span class="score" id="score"></span></div>
+  <div id="write"></div>
+</section>
+
+<section id="s-gram"><div class="card md"><h2>Конструкции уроков 9-11</h2><h3>Урок 9</h3>
+<ol>
+<li><strong>Глагол + 过 guo «доводилось»; 没 méi + глагол + 过 «не доводилось»</strong></li>
+<li>我以前没去过那儿。 Wǒ yǐqián méi qùguo nàr. Раньше я там не бывал.</li>
+<li><strong>了 le в конце фразы: «стало, теперь уже»; 不 bù … 了 le «больше не»</strong></li>
+<li>我现在不学日语了。 Wǒ xiànzài bù xué Rìyǔ le. Теперь я больше не учу японский.</li>
+<li><strong>要是 yàoshi … 的话 dehuà，(就 jiù) …: «если…, то…»</strong></li>
+<li>要是我有时间的话，我就陪你去。 Yàoshi wǒ yǒu shíjiān dehuà, wǒ jiù péi nǐ qù. Если будет время, пойду с тобой.</li>
+<li><strong>有的 yǒude …，有的 yǒude …: «одни…, другие…»</strong></li>
+<li>有的人喜欢养狗，有的人喜欢养鸟。 Yǒude rén xǐhuan yǎng gǒu, yǒude rén xǐhuan yǎng niǎo. Одни любят держать собак, другие птиц.</li>
+<li><strong>Обороты урока 9</strong></li>
+<li>听说 tīngshuō «говорят»: 听说他下个月要去北京。 Tīngshuō tā xià ge yuè yào qù Běijīng.</li>
+<li>对 duì … 很熟悉 hěn shúxī «хорошо знать»: 他对中国很熟悉。</li>
+<li>陪 péi + кого + глагол «сопроводить»: 我陪你去。</li>
+<li>让 ràng + кого + глагол «велеть»: 公司让我去北京。</li>
+<li>得 děi «надо»: 你得给家里打个电话。</li>
+</ol>
+<h3>Урок 10</h3>
+<ol>
+<li><strong>Глагол + 了 le «сделал»; отрицание 没 méi + глагол, без 了; вопрос … 了没有？</strong></li>
+<li>昨天我买了一件红衬衫。 Zuótiān wǒ mǎile yí jiàn hóng chènshān. Вчера я купил красную рубашку.</li>
+<li>她没去上班。 Tā méi qù shàngbān. Она не пошла на работу.</li>
+<li><strong>已经 yǐjīng … 了 le «уже»; 还没 hái méi … (呢 ne) «ещё не»</strong></li>
+<li>公共汽车还没来。 Gōnggòng qìchē hái méi lái. Автобус ещё не пришёл.</li>
+<li><strong>正在 zhèngzài … 呢 ne: «как раз сейчас делает»</strong></li>
+<li>他现在正在吃早饭呢。 Tā xiànzài zhèngzài chī zǎofàn ne. Он сейчас завтракает.</li>
+<li><strong>可能 kěnéng «возможно», 大概 dàgài «наверное», 肯定 kěndìng «наверняка»: перед глаголом</strong></li>
+<li>他可能正在睡觉呢。 Tā kěnéng zhèngzài shuì jiào ne. Он, наверное, спит.</li>
+<li><strong>Глагол + 完 wán «до конца», + 错 cuò «с ошибкой»</strong><ul>
+<li>这个练习我还没做完。 Zhège liànxí wǒ hái méi zuòwán. Это упражнение я ещё не доделал.</li>
+</ul>
+</li>
+<li><strong>是不是 shì bu shì «не… ли»; 有点儿 yǒudiǎnr + неприятное; 别 bié «не надо»</strong><ul>
+<li>你是不是病了？ Nǐ shì bu shì bìng le? Ты, случаем, не заболел?</li>
+<li>我有点儿不舒服。 Wǒ yǒudiǎnr bù shūfu. Мне немного нездоровится.</li>
+</ul>
+</li>
+</ol>
+<h3>Урок 11</h3>
+<ol>
+<li><strong>是 shì … 的 de: когда, где, как это уже было</strong><ul>
+<li>他们是什么时候来的？ Tāmen shì shénme shíhou lái de? Когда они приехали?</li>
+<li>这些照片都是我在中国的时候拍的。 Zhèxiē zhàopiàn dōu shì wǒ zài Zhōngguó de shíhou pāi de. Все эти снимки я сделал, когда был в Китае.</li>
+</ul>
+</li>
+<li><strong>Определение с 的 de стоит перед словом</strong><ul>
+<li>你昨天买的那张新地图 nǐ zuótiān mǎi de nà zhāng xīn dìtú, та новая карта, которую ты вчера купил.</li>
+</ul>
+</li>
+<li><strong>Тема в начале фразы: дополнение выносится вперёд</strong><ul>
+<li>这个练习我还没做完。 (как в 10)</li>
+</ul>
+</li>
+<li><strong>Глагол1 + 了 le + (что)，(就 jiù) + глагол2: «сделав одно, (сразу) другое»</strong><ul>
+<li>下了课，我就去图书馆还书。 Xiàle kè, wǒ jiù qù túshūguǎn huán shū. Как закончатся занятия, сразу пойду в библиотеку вернуть книгу.</li>
+</ul>
+</li>
+<li><strong>Обороты урока 11</strong><ul>
+<li>对 duì … 感兴趣 gǎn xìngqù «интересоваться»: 他们对中国文化很感兴趣。</li>
+<li>第 dì + число + 次 cì «в N-й раз»: 这是第五次。</li>
+<li>先 xiān … 然后 ránhòu «сначала…, потом»: 我先去北京，然后去上海。</li>
+<li>借我用一下 jiè wǒ yòng yíxià «дай воспользоваться»: 你的地图能不能借我用一下？</li>
+<li>快 kuài … 了 le «почти»: 快一个月了。 Kuài yí ge yuè le. Почти месяц.</li>
+</ul>
+</li>
+</ol></div></section>
+<section id="s-words"><div class="card md tablewrap"><h2>Слова к письменной части</h2><p>Слова, которые встречаются в предложениях раздела 4. Звёздочка * значит, что слова нет в словниках уроков.</p>
+<table>
+<thead>
+<tr>
+<th>Слово</th>
+<th>Пиньинь</th>
+<th>Значение</th>
+<th>Из чего состоит</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>学校</td>
+<td>xuéxiào</td>
+<td>школа</td>
+<td>学 учиться + 校 учебное заведение</td>
+</tr>
+<tr>
+<td>日语</td>
+<td>Rìyǔ*</td>
+<td>японский язык</td>
+<td>日 солнце, Япония + 语 язык</td>
+</tr>
+<tr>
+<td>熟悉</td>
+<td>shúxī</td>
+<td>хорошо знать</td>
+<td>熟 знакомый, спелый + 悉 знать</td>
+</tr>
+<tr>
+<td>国家</td>
+<td>guójiā</td>
+<td>страна</td>
+<td>国 государство + 家 дом</td>
+</tr>
+<tr>
+<td>听说</td>
+<td>tīngshuō</td>
+<td>говорят, слышал</td>
+<td>听 слушать + 说 говорить</td>
+</tr>
+<tr>
+<td>下个月</td>
+<td>xià ge yuè</td>
+<td>в следующем месяце</td>
+<td>下 следующий + 个 + 月 месяц</td>
+</tr>
+<tr>
+<td>陪</td>
+<td>péi</td>
+<td>сопровождать</td>
+<td>阝 холм + 咅 (звучание)</td>
+</tr>
+<tr>
+<td>养</td>
+<td>yǎng</td>
+<td>держать (животных)</td>
+<td>«растить, кормить»</td>
+</tr>
+<tr>
+<td>鸟</td>
+<td>niǎo</td>
+<td>птица</td>
+<td>рисунок птицы</td>
+</tr>
+<tr>
+<td>鱼</td>
+<td>yú</td>
+<td>рыба</td>
+<td>рисунок рыбы</td>
+</tr>
+<tr>
+<td>照片</td>
+<td>zhàopiàn</td>
+<td>фотография</td>
+<td>照 снимать + 片 пластинка</td>
+</tr>
+<tr>
+<td>拍</td>
+<td>pāi</td>
+<td>снимать (фото)</td>
+<td>扌 рука + 白 (звучание)</td>
+</tr>
+<tr>
+<td>感兴趣</td>
+<td>gǎn xìngqù</td>
+<td>интересоваться</td>
+<td>感 чувствовать + 兴趣 интерес</td>
+</tr>
+<tr>
+<td>文化</td>
+<td>wénhuà</td>
+<td>культура</td>
+<td>文 письменность + 化 превращать</td>
+</tr>
+<tr>
+<td>地图</td>
+<td>dìtú</td>
+<td>карта</td>
+<td>地 земля + 图 рисунок</td>
+</tr>
+<tr>
+<td>借</td>
+<td>jiè</td>
+<td>брать или давать на время</td>
+<td>亻 человек + 昔 «прежде»</td>
+</tr>
+<tr>
+<td>有空儿</td>
+<td>yǒu kòngr</td>
+<td>есть свободное время</td>
+<td>有 есть + 空儿 свободное время</td>
+</tr>
+<tr>
+<td>咖啡馆</td>
+<td>kāfēiguǎn</td>
+<td>кафе</td>
+<td>咖啡 кофе + 馆 заведение</td>
+</tr>
+<tr>
+<td>担心</td>
+<td>dānxīn</td>
+<td>волноваться</td>
+<td>担 нести + 心 сердце</td>
+</tr>
+<tr>
+<td>练习</td>
+<td>liànxí</td>
+<td>упражнение</td>
+<td>练 упражняться + 习 учить</td>
+</tr>
+<tr>
+<td>做完</td>
+<td>zuòwán</td>
+<td>доделать</td>
+<td>做 делать + 完 закончить</td>
+</tr>
+<tr>
+<td>睡觉</td>
+<td>shuì jiào</td>
+<td>спать</td>
+<td>睡 спать + 觉 сон</td>
+</tr>
+<tr>
+<td>过一会儿</td>
+<td>guò yíhuìr</td>
+<td>попозже</td>
+<td>过 пройти + 一会儿 немного времени</td>
+</tr>
+<tr>
+<td>打电话</td>
+<td>dǎ diànhuà</td>
+<td>звонить</td>
+<td>打 бить, набирать + 电话 телефон</td>
+</tr>
+<tr>
+<td>上班</td>
+<td>shàngbān</td>
+<td>ходить на работу</td>
+<td>上 идти + 班 смена</td>
+</tr>
+<tr>
+<td>舒服</td>
+<td>shūfu</td>
+<td>хорошо себя чувствовать</td>
+<td>舒 расслабленный + 服 одежда</td>
+</tr>
+<tr>
+<td>父母亲</td>
+<td>fùmǔqin</td>
+<td>родители</td>
+<td>父 отец + 母 мать + 亲 родной</td>
+</tr>
+<tr>
+<td>第…次</td>
+<td>dì… cì</td>
+<td>в N-й раз</td>
+<td>第 порядковый + 次 раз</td>
+</tr>
+<tr>
+<td>图书馆</td>
+<td>túshūguǎn</td>
+<td>библиотека</td>
+<td>图 рисунок + 书 книга + 馆 здание</td>
+</tr>
+<tr>
+<td>还</td>
+<td>huán</td>
+<td>возвращать (还书 вернуть книгу)</td>
+<td>тот же знак, что 还 hái «ещё»</td>
+</tr>
+<tr>
+<td>历史</td>
+<td>lìshǐ</td>
+<td>история</td>
+<td>历 проходить + 史 летопись</td>
+</tr>
+<tr>
+<td>文学</td>
+<td>wénxué*</td>
+<td>литература</td>
+<td>文 письменность + 学 учение</td>
+</tr>
+<tr>
+<td>起床</td>
+<td>qǐ chuáng</td>
+<td>вставать с постели</td>
+<td>起 подниматься + 床 кровать</td>
+</tr>
+<tr>
+<td>公共汽车</td>
+<td>gōnggòng qìchē</td>
+<td>автобус</td>
+<td>公共 общественный + 汽车 машина</td>
+</tr>
+<tr>
+<td>最好</td>
+<td>zuìhǎo</td>
+<td>лучше всего</td>
+<td>最 самый + 好 хороший</td>
+</tr>
+<tr>
+<td>走路</td>
+<td>zǒu lù</td>
+<td>идти пешком</td>
+<td>走 идти + 路 дорога</td>
+</tr>
+<tr>
+<td>衬衫</td>
+<td>chènshān</td>
+<td>рубашка</td>
+<td>衬 подкладка + 衫 одежда</td>
+</tr>
+</tbody>
+</table></div></section>
+</main>
+
+<script type="application/json" id="data">{"common": {"О1": {"id": "О1", "hz": "我住在莫斯科，我一个人住。", "py": "Wǒ zhù zài Mòsīkē, wǒ yí ge rén zhù.", "ru": "Я живу в Москве, живу один.", "why": "住在 + место; 一个人 «один».", "words": "我 wǒ я, подл. · 住在 zhù zài живу в (住 жить + 在 в), сказ. · 莫斯科 Mòsīkē Москва, доп. · 一个人 yí ge rén один (一 один + 个 счётное + 人 человек), обст. · 住 zhù живу, сказ."}, "О2": {"id": "О2", "hz": "因为我很喜欢小动物，所以养了三只猫。", "py": "Yīnwèi wǒ hěn xǐhuan xiǎo dòngwù, suǒyǐ yǎngle sān zhī māo.", "ru": "Я очень люблю животных, поэтому завёл трёх кошек.", "why": "因为…所以… «потому что…, поэтому» даёт баллы за грамматику; 了 после глагола с количеством; 只 zhī считает животных.", "words": "因为 yīnwèi потому что, союз · 喜欢 xǐhuan любить, сказ. · 小动物 xiǎo dòngwù животные (小 маленький + 动物 животное = 动 двигаться + 物 вещь), доп. · 所以 suǒyǐ поэтому, союз · 养了 yǎngle завёл (养 держать, растить + 了 сделано), сказ. · 三只猫 sān zhī māo три кошки (只 счётное), доп."}, "О3": {"id": "О3", "hz": "晚上我玩儿电脑，或者跟我的猫一起休息。", "py": "Wǎnshang wǒ wánr diànnǎo, huòzhě gēn wǒ de māo yìqǐ xiūxi.", "ru": "Вечером сижу за компьютером или отдыхаю вместе с кошками.", "why": "或者 «или» в утверждении; 跟…一起 «вместе с».", "words": "晚上 wǎnshang вечером, обст. времени · 玩儿电脑 wánr diànnǎo сидеть за компьютером (玩儿 развлекаться + 电脑 компьютер = 电 электричество + 脑 мозг), сказ. · 或者 huòzhě или · 跟…一起 gēn… yìqǐ вместе с, обст. · 我的猫 wǒ de māo мои кошки · 休息 xiūxi отдыхать, сказ."}, "О4": {"id": "О4", "hz": "我在莫斯科大学心理学系学习。", "py": "Wǒ zài Mòsīkē Dàxué xīnlǐxué xì xuéxí.", "ru": "Я учусь в Московском университете на факультете психологии.", "why": "место с 在 стоит перед глаголом, от большого к малому.", "words": "在 zài в, предлог · 莫斯科大学 Mòsīkē Dàxué Московский университет, обст. места · 心理学系 xīnlǐxué xì* факультет психологии (心理学 психология = 心 сердце + 理 закон + 学 наука; 系 факультет) · 学习 xuéxí учиться, сказ."}, "О5": {"id": "О5", "hz": "我对中国的文化和历史很感兴趣。", "py": "Wǒ duì Zhōngguó de wénhuà hé lìshǐ hěn gǎn xìngqù.", "ru": "Я очень интересуюсь китайской культурой и историей.", "why": "对 + что + 感兴趣 (урок 11).", "words": "对 duì к, по отношению к, предлог · 中国的 Zhōngguó de китайские, опр. · 文化 wénhuà культура (文 письменность + 化 превращать) · 和 hé и · 历史 lìshǐ история · 很 hěn очень · 感兴趣 gǎn xìngqù интересоваться (感 чувствовать + 兴趣 интерес), сказ."}, "О6": {"id": "О6", "hz": "要是有时间的话，我想去中国旅行。", "py": "Yàoshi yǒu shíjiān dehuà, wǒ xiǎng qù Zhōngguó lǚxíng.", "ru": "Если будет время, хочу поехать путешествовать в Китай.", "why": "要是…的话 «если» (урок 9).", "words": "要是…的话 yàoshi… dehuà если, союз · 有时间 yǒu shíjiān есть время, условие · 想 xiǎng хочу · 去中国 qù Zhōngguó поехать в Китай · 旅行 lǚxíng путешествовать, сказ."}, "О7": {"id": "О7", "hz": "我还没去过中国。", "py": "Wǒ hái méi qùguo Zhōngguó.", "ru": "В Китае я ещё не был.", "why": "还没 + глагол + 过 «ещё не доводилось» (уроки 9 и 10).", "words": "还 hái ещё · 没 méi не (о прошлом) · 去过 qùguo бывал (去 ездить + 过 доводилось), сказ. · 中国 Китай, доп."}, "О8": {"id": "О8", "hz": "以前我不会说汉语，现在会说一点儿了。", "py": "Yǐqián wǒ bú huì shuō Hànyǔ, xiànzài huì shuō yìdiǎnr le.", "ru": "Раньше я не умел говорить по-китайски, теперь немного умею.", "why": "了 в конце фразы «стало, теперь уже» (урок 9); 会 «уметь».", "words": "以前 yǐqián раньше, обст. · 不会 bú huì не умел · 说汉语 shuō Hànyǔ говорить по-китайски, сказ. · 现在 xiànzài теперь · 会说 умею говорить · 一点儿 yìdiǎnr немного · 了 le: положение изменилось"}}, "topics": [{"n": 1, "t": "Хобби", "hz": "请说一下您的爱好。", "py": "Qǐng shuō yíxià nín de àihào.", "note": "", "items": [{"hz": "我有很多爱好。", "py": "Wǒ yǒu hěn duō àihào.", "ru": "У меня много увлечений.", "why": "слово темы 爱好; 很多 + существительное без 的.", "words": "有 yǒu есть, сказ. · 很多 hěn duō много · 爱好 àihào увлечение (爱 любить + 好 нравиться), доп."}, {"hz": "有的时候我写东西，有的时候我看书。", "py": "Yǒude shíhou wǒ xiě dōngxi, yǒude shíhou wǒ kàn shū.", "ru": "Иногда я пишу, иногда читаю.", "why": "有的…有的… «одни…, другие…» (урок 9), здесь «иногда…, иногда…».", "words": "有的时候 yǒude shíhou иногда (有的 некоторые + 时候 время), обст. · 写东西 xiě dōngxi писать (写 писать + 东西 вещи), сказ. · 看书 kàn shū читать (看 смотреть + 书 книга), сказ."}, {"ref": "О2"}, {"ref": "О3"}, {"hz": "我还很喜欢学汉语。", "py": "Wǒ hái hěn xǐhuan xué Hànyǔ.", "ru": "Ещё я очень люблю учить китайский.", "why": "还 «ещё, кроме того» перед глаголом.", "words": "还 hái ещё · 很喜欢 очень люблю, сказ. · 学汉语 xué Hànyǔ учить китайский, доп."}, {"ref": "О8"}, {"hz": "我觉得学汉语很有意思。", "py": "Wǒ juéde xué Hànyǔ hěn yǒu yìsi.", "ru": "Мне кажется, учить китайский очень интересно.", "why": "我觉得 «мне кажется» + мнение.", "words": "我觉得 wǒ juéde мне кажется · 学汉语 xué Hànyǔ учить китайский, подл. · 很有意思 hěn yǒu yìsi очень интересно, сказ."}, {"hz": "要是有时间的话，我就多看中文书。", "py": "Yàoshi yǒu shíjiān dehuà, wǒ jiù duō kàn Zhōngwén shū.", "ru": "Если есть время, читаю побольше книг на китайском.", "why": "要是…的话，就… (урок 9).", "words": "要是…的话 если · 就 jiù то · 多看 duō kàn больше читать (多 много + 看 читать), сказ. · 中文书 Zhōngwén shū книги на китайском, доп."}], "qa": [{"q": ["你有什么爱好？", "Nǐ yǒu shénme àihào?", "Какие у тебя увлечения?"], "a": ["我喜欢写东西，也喜欢玩儿电脑。", "", ""]}, {"q": ["你每天学汉语吗？", "Nǐ měi tiān xué Hànyǔ ma?", "Учишь китайский каждый день?"], "a": ["对，我每天都学习。", "Duì, wǒ měi tiān dōu xuéxí.", ""]}]}, {"n": 2, "t": "Путешествия", "hz": "你喜欢去旅行吗？去过哪些地方？", "py": "Nǐ xǐhuan qù lǚxíng ma? Qùguo nǎxiē dìfang?", "note": "", "items": [{"hz": "我很喜欢旅行。", "py": "Wǒ hěn xǐhuan lǚxíng.", "ru": "Я очень люблю путешествовать.", "why": "слово темы, простое начало.", "words": "很喜欢 очень люблю, сказ. · 旅行 lǚxíng путешествовать (旅 странствовать + 行 идти), доп."}, {"hz": "我去过俄罗斯的很多城市。", "py": "Wǒ qùguo Éluósī de hěn duō chéngshì.", "ru": "Я был во многих городах России. (проверь)", "why": "глагол + 过 «бывал» (урок 9).", "words": "去过 qùguo бывал, сказ. · 俄罗斯的 Éluósī de российские (俄罗斯 Россия), опр. · 很多 много · 城市 chéngshì город (城 город, стена + 市 рынок), доп."}, {"hz": "今年夏天我是坐火车去___的。", "py": "Jīnnián xiàtiān wǒ shì zuò huǒchē qù ___ de.", "ru": "Этим летом я ездил в ___ на поезде. (проверь: город и транспорт; самолёт 坐飞机 zuò fēijī)", "why": "是…的 выделяет, как это было (урок 11).", "words": "今年 jīnnián в этом году · 夏天 xiàtiān летом (夏 лето + 天 день), обст. · 是…的 выделение · 坐火车 zuò huǒchē на поезде (坐 ехать на + 火车 поезд = огонь + повозка), обст. способа · 去 qù ездить, сказ."}, {"hz": "那个城市很漂亮，我拍了很多照片。", "py": "Nàge chéngshì hěn piàoliang, wǒ pāile hěn duō zhàopiàn.", "ru": "Город очень красивый, я сделал много фотографий.", "why": "прилагательное как сказуемое с 很; 了 после глагола с количеством.", "words": "那个城市 nàge chéngshì тот город, подл. · 很漂亮 hěn piàoliang очень красивый, сказ. · 拍了 pāile сделал (снимки) (拍 снимать + 了), сказ. · 很多照片 hěn duō zhàopiàn много фотографий (照片 = 照 снимать + 片 пластинка), доп."}, {"ref": "О7"}, {"ref": "О5"}, {"ref": "О6"}, {"hz": "我打算先去北京，然后坐火车去上海。", "py": "Wǒ dǎsuàn xiān qù Běijīng, ránhòu zuò huǒchē qù Shànghǎi.", "ru": "Сначала хочу поехать в Пекин, потом на поезде в Шанхай.", "why": "先…然后… «сначала…, потом…» (урок 11).", "words": "打算 dǎsuàn собираюсь, сказ. · 先 xiān сначала · 去北京 qù Běijīng поехать в Пекин · 然后 ránhòu потом · 坐火车 на поезде · 去上海 qù Shànghǎi в Шанхай"}], "qa": [{"q": ["你去过中国吗？", "Nǐ qùguo Zhōngguó ma?", "Был в Китае?"], "a": ["没去过，可是很想去。", "Méi qùguo, kěshì hěn xiǎng qù.", "Не был, но очень хочу."]}, {"q": ["你是怎么去的？", "Nǐ shì zěnme qù de?", "Как ты туда ездил?"], "a": ["我是坐火车去的。", "Wǒ shì zuò huǒchē qù de.", "На поезде."]}]}, {"n": 3, "t": "Животные", "hz": "您以前养过动物没有？请说一说您的经验。", "py": "Nín yǐqián yǎngguo dòngwù méiyǒu? Qǐng shuō yi shuō nín de jīngyàn.", "note": "", "items": [{"ref": "О1"}, {"ref": "О2"}, {"hz": "以前我没养过猫，现在养了三只。", "py": "Yǐqián wǒ méi yǎngguo māo, xiànzài yǎngle sān zhī.", "ru": "Раньше у меня не было кошек, теперь их три. (проверь)", "why": "没 + глагол + 过 «не доводилось» против 了 «сделал» (уроки 9 и 10).", "words": "以前 yǐqián раньше, обст. · 没养过 méi yǎngguo не держал, сказ. · 猫 māo кошка, доп. · 现在 xiànzài теперь · 养了三只 yǎngle sān zhī завёл трёх"}, {"hz": "我的猫都很可爱。", "py": "Wǒ de māo dōu hěn kě'ài.", "ru": "Все мои кошки очень милые.", "why": "都 «все» перед сказуемым; прилагательное с 很 без 是.", "words": "我的猫 мои кошки, подл. · 都 dōu все · 很可爱 hěn kě'ài очень милые (可 можно + 爱 любить), сказ."}, {"hz": "每天我都得陪我的猫玩儿。", "py": "Měi tiān wǒ dōu děi péi wǒ de māo wánr.", "ru": "Каждый день мне надо играть с кошками.", "why": "得 děi «надо»; 陪 + кого + глагол «составить компанию» (урок 9).", "words": "每天 каждый день, обст. · 都 всегда · 得 děi надо · 陪 péi составлять компанию, сказ. · 我的猫 доп. · 玩儿 wánr играть"}, {"hz": "要是我不在家的话，我就让朋友来看看我的猫。", "py": "Yàoshi wǒ bú zài jiā dehuà, wǒ jiù ràng péngyou lái kànkan wǒ de māo.", "ru": "Если меня нет дома, прошу друга зайти проведать кошек.", "why": "要是…的话，就…; 让 + кого + что делать (урок 9); 看看 «заглянуть».", "words": "要是…的话 если · 不在家 bú zài jiā нет дома · 就 то · 让 ràng просить, велеть, сказ. · 朋友 péngyou друга, доп. · 来看看 lái kànkan прийти проведать"}, {"ref": "О3"}, {"hz": "我觉得养猫很有意思。", "py": "Wǒ juéde yǎng māo hěn yǒu yìsi.", "ru": "Мне кажется, держать кошек очень интересно.", "why": "我觉得 «мне кажется» + мнение.", "words": "我觉得 wǒ juéde мне кажется · 养猫 yǎng māo держать кошек, подл. · 很有意思 hěn yǒu yìsi очень интересно, сказ."}], "qa": [{"q": ["你养过狗吗？", "Nǐ yǎngguo gǒu ma?", "Ты держал собаку?"], "a": ["没养过。", "Méi yǎngguo. (", "проверь)"]}, {"q": ["你的猫叫什么名字？", "Nǐ de māo jiào shénme míngzi?", "Как зовут кошек?"], "a": ["它们叫___。", "Tāmen jiào ___. (它们 tāmen «", "они» о животных)"]}]}, {"n": 4, "t": "Болезнь", "hz": "生病了，该怎么办呢？", "py": "Shēng bìng le, gāi zěnme bàn ne?", "note": "Рассказ советом «что делать», без «я заболел».", "items": [{"hz": "要是生病了，别着急。", "py": "Yàoshi shēng bìng le, bié zháojí.", "ru": "Если заболел, не волнуйся.", "why": "要是 «если»; 别 «не надо» (урок 10).", "words": "要是 если · 生病了 shēng bìng le заболел (生 рождать + 病 болезнь), условие · 别 bié не надо · 着急 zháojí волноваться, сказ."}, {"hz": "你得去医院看医生。", "py": "Nǐ děi qù yīyuàn kàn yīshēng.", "ru": "Надо пойти в больницу к врачу.", "why": "得 děi «надо».", "words": "你 подл. · 得 děi надо · 去医院 qù yīyuàn пойти в больницу (医 лечить + 院 учреждение) · 看医生 kàn yīshēng показаться врачу (医生 врач), сказ."}, {"hz": "医生会问你：“你哪儿不舒服？”", "py": "Yīshēng huì wèn nǐ: “Nǐ nǎr bù shūfu?”", "ru": "Врач спросит: «Что вас беспокоит?»", "why": "会 «будет» о том, что обычно бывает; вопрос из урока 10.", "words": "医生 врач, подл. · 会 huì будет · 问你 wèn nǐ спросит тебя, сказ. · 哪儿 nǎr где · 不舒服 bù shūfu нехорошо"}, {"hz": "要是你头疼，可能是感冒了。", "py": "Yàoshi nǐ tóu téng, kěnéng shì gǎnmào le.", "ru": "Если болит голова, возможно, это простуда.", "why": "可能 «возможно» (урок 10).", "words": "头疼 tóu téng голова болит (头 голова + 疼 болеть) · 可能 kěnéng возможно · 是感冒了 shì gǎnmào le это простуда (感冒 простуда = 感 чувствовать + 冒 холод)"}, {"hz": "医生说你得吃药，还得多休息。", "py": "Yīshēng shuō nǐ děi chī yào, hái děi duō xiūxi.", "ru": "Врач скажет, что надо пить лекарство и больше отдыхать.", "why": "得…，还得… «надо…, ещё надо…».", "words": "说 shuō скажет, сказ. · 吃药 chī yào пить лекарство (药 лекарство) · 还得 hái děi ещё надо · 多休息 duō xiūxi больше отдыхать"}, {"hz": "生病的时候，最好在家睡觉，多喝水。", "py": "Shēng bìng de shíhou, zuìhǎo zài jiā shuì jiào, duō hē shuǐ.", "ru": "Когда болеешь, лучше спать дома и пить побольше воды.", "why": "…的时候 «когда»; 最好 «лучше всего».", "words": "生病的时候 когда болеешь, обст. · 最好 zuìhǎo лучше всего · 在家 zài jiā дома · 睡觉 shuì jiào спать · 多喝水 duō hē shuǐ пить больше воды (喝 пить + 水 вода)"}, {"hz": "还得给老师写请假条。", "py": "Hái děi gěi lǎoshī xiě qǐngjiàtiáo.", "ru": "Ещё надо написать преподавателю записку об отсутствии.", "why": "给 + кому + глагол; слово из тетради урока 10.", "words": "还得 ещё надо · 给老师 gěi lǎoshī преподавателю (给 кому), обст. · 写 xiě написать, сказ. · 请假条 qǐngjiàtiáo записка об отпуске (请假 отпроситься + 条 записка), доп."}, {"hz": "过几天就好了。", "py": "Guò jǐ tiān jiù hǎo le.", "ru": "Через несколько дней всё пройдёт.", "why": "了 «стало» в конце фразы (урок 9).", "words": "过几天 guò jǐ tiān через несколько дней (过 проходить + 几天 несколько дней), обст. · 就 jiù уже · 好了 hǎo le станет хорошо, сказ."}], "qa": [{"q": ["生病了你去医院吗？", "Shēng bìng le nǐ qù yīyuàn ma?", "Если заболел, ходишь в больницу?"], "a": ["去，我得看医生。", "Qù, wǒ děi kàn yīshēng.", ""]}, {"q": ["医生让你做什么？", "Yīshēng ràng nǐ zuò shénme?", "Что тебе велит врач?"], "a": ["医生让我吃药，多休息。", "Yīshēng ràng wǒ chī yào, duō xiūxi.", ""]}]}, {"n": 5, "t": "Интерес к Китаю", "hz": "我对中国感兴趣。", "py": "Wǒ duì Zhōngguó gǎn xìngqù.", "note": "", "items": [{"ref": "О4"}, {"hz": "我们在大学学汉语。", "py": "Wǒmen zài dàxué xué Hànyǔ.", "ru": "В университете мы учим китайский.", "why": "место с 在 перед глаголом.", "words": "我们 мы, подл. · 在大学 zài dàxué в университете, обст. · 学 xué учить, сказ. · 汉语 доп."}, {"hz": "我是在大学开始学汉语的。", "py": "Wǒ shì zài dàxué kāishǐ xué Hànyǔ de.", "ru": "Китайский я начал учить в университете.", "why": "是…的 выделяет, где это началось (урок 11).", "words": "我 подл. · 是…的 выделение · 在大学 zài dàxué в университете, выделенное место · 开始 kāishǐ начать, сказ. · 学汉语 учить китайский, доп."}, {"ref": "О8"}, {"ref": "О5"}, {"ref": "О7"}, {"ref": "О6"}, {"hz": "我想去北京参观历史博物馆。", "py": "Wǒ xiǎng qù Běijīng cānguān lìshǐ bówùguǎn.", "ru": "Хочу поехать в Пекин и сходить в исторический музей.", "why": "слова урока 11; два глагола подряд: поехать и посетить.", "words": "想 хочу · 去北京 поехать в Пекин · 参观 cānguān посетить (参 участвовать + 观 смотреть), сказ. · 历史博物馆 lìshǐ bówùguǎn исторический музей (博物馆 = обширный + вещь + здание), доп."}], "qa": [{"q": ["你是在哪儿开始学汉语的？", "Nǐ shì zài nǎr kāishǐ xué Hànyǔ de?", "Где ты начал учить китайский?"], "a": ["是在大学开始学的。", "Shì zài dàxué kāishǐ xué de.", ""]}, {"q": ["你为什么学汉语？", "Nǐ wèi shénme xué Hànyǔ?", "Почему учишь китайский?"], "a": ["因为我对中国很感兴趣。", "Yīnwèi wǒ duì Zhōngguó hěn gǎn xìngqù.", ""]}]}, {"n": 6, "t": "Друг", "hz": "请介绍一下您的朋友。", "py": "Qǐng jièshào yíxià nín de péngyou.", "note": "", "items": [{"hz": "我的好朋友叫___。", "py": "Wǒ de hǎo péngyou jiào ___.", "ru": "Моего хорошего друга зовут ___. (проверь)", "why": "叫 + имя.", "words": "我的好朋友 wǒ de hǎo péngyou мой хороший друг, подл. · 叫 jiào зовут, сказ."}, {"hz": "我们是在大学认识的。", "py": "Wǒmen shì zài dàxué rènshi de.", "ru": "Мы познакомились в университете. (проверь)", "why": "是…的 выделяет, где это было (урок 11).", "words": "我们 подл. · 是…的 выделение · 在大学 в университете, выделенное место · 认识 rènshi познакомиться, сказ."}, {"hz": "他也在心理学系学习。", "py": "Tā yě zài xīnlǐxué xì xuéxí.", "ru": "Он тоже учится на факультете психологии. (проверь)", "why": "也 перед глаголом; место с 在.", "words": "他 он, подл. · 也 yě тоже · 在心理学系 на факультете психологии, обст. · 学习 учится, сказ."}, {"hz": "他去过中国，对中国很熟悉。", "py": "Tā qùguo Zhōngguó, duì Zhōngguó hěn shúxī.", "ru": "Он был в Китае и хорошо его знает. (проверь)", "why": "глагол + 过 (урок 9); 对 + что + 很熟悉 «хорошо знать» (урок 9).", "words": "他 подл. · 去过 qùguo бывал, сказ. · 中国 доп. · 对中国 duì Zhōngguó по отношению к Китаю · 很熟悉 hěn shúxī хорошо знает (熟 знакомый + 悉 знать), сказ."}, {"hz": "他喜欢拍照，拍了很多照片。", "py": "Tā xǐhuan pāi zhào, pāile hěn duō zhàopiàn.", "ru": "Он любит фотографировать и сделал много снимков. (проверь)", "why": "拍照 из урока 9; 了 после глагола с количеством (урок 10).", "words": "喜欢 любит, сказ. · 拍照 pāi zhào фотографировать (拍 снимать + 照 снимок), доп. · 拍了 pāile сделал · 很多照片 много фотографий, доп."}, {"hz": "我们常常一起去咖啡馆。", "py": "Wǒmen chángcháng yìqǐ qù kāfēiguǎn.", "ru": "Мы часто вместе ходим в кафе.", "why": "常常 «часто»; 一起 «вместе».", "words": "我们 подл. · 常常 chángcháng часто · 一起 вместе · 去 ходить, сказ. · 咖啡馆 kāfēiguǎn кафе (咖啡 кофе + 馆 заведение), доп."}, {"hz": "我们也常常一起去图书馆学习。", "py": "Wǒmen yě chángcháng yìqǐ qù túshūguǎn xuéxí.", "ru": "Ещё мы часто вместе ходим заниматься в библиотеку.", "why": "цель (学习) ставится после места.", "words": "也 yě тоже, ещё · 常常 chángcháng часто · 一起 вместе · 去图书馆 qù túshūguǎn в библиотеку (图 рисунок + 书 книга + 馆 здание) · 学习 заниматься, сказ."}, {"hz": "要是我有事的话，我就给他打电话。", "py": "Yàoshi wǒ yǒu shì dehuà, wǒ jiù gěi tā dǎ diànhuà.", "ru": "Если у меня какое-то дело, я ему звоню.", "why": "要是…的话，就… (урок 9); 给 + кому + 打电话 (урок 10).", "words": "要是…的话 если · 有事 yǒu shì есть дело (事 дело) · 就 то · 给他 gěi tā ему · 打电话 dǎ diànhuà звонить (打 бить, набирать + 电话 телефон), сказ."}], "qa": [{"q": ["你们是什么时候认识的？", "Nǐmen shì shénme shíhou rènshi de?", "Когда вы познакомились?"], "a": ["我们是三年以前认识的。", "Wǒmen shì sān nián yǐqián rènshi de.", "Три года назад. (проверь)"]}, {"q": ["他去过中国吗？", "Tā qùguo Zhōngguó ma?", "Он был в Китае?"], "a": ["去过。", "Qùguo. (", "проверь)"]}]}, {"n": 7, "t": "Совет другу про учебник", "hz": "给您的朋友建议您用的汉语课本。", "py": "Gěi nín de péngyou jiànyì nín yòng de Hànyǔ kèběn.", "note": "", "items": [{"hz": "我们用的汉语课本是《当代中文》。", "py": "Wǒmen yòng de Hànyǔ kèběn shì «Dāngdài Zhōngwén».", "ru": "Наш учебник китайского называется «Современный китайский язык».", "why": "определение с 的 стоит перед словом (урок 11): «учебник, которым мы пользуемся».", "words": "我们用的 wǒmen yòng de которым мы пользуемся (用 пользоваться), опр. · 汉语课本 Hànyǔ kèběn* учебник китайского (课 урок + 本 книга), подл. · 是 связка · 当代中文 Dāngdài Zhōngwén «Современный китайский» (当代 современный + 中文 китайский язык)"}, {"hz": "这本书是吴中伟写的。", "py": "Zhè běn shū shì Wú Zhōngwěi xiě de.", "ru": "Её написал У Чжунвэй.", "why": "是…的 выделяет, кто сделал (урок 11).", "words": "这本书 эта книга, подл. · 是…的 выделение · 吴中伟 Wú Zhōngwěi автор · 写 xiě написал, сказ."}, {"hz": "课文很有意思，生词也不太多。", "py": "Kèwén hěn yǒu yìsi, shēngcí yě bú tài duō.", "ru": "Тексты интересные, и новых слов не слишком много.", "why": "два коротких описания с 很 и 不太.", "words": "课文 kèwén текст урока (课 урок + 文 текст), подл. · 很有意思 очень интересный, сказ. · 生词 shēngcí новые слова (生 новый + 词 слово), подл. · 也 и · 不太多 bú tài duō не слишком много, сказ."}, {"hz": "每课都有语法和练习。", "py": "Měi kè dōu yǒu yǔfǎ hé liànxí.", "ru": "В каждом уроке есть грамматика и упражнения.", "why": "每…都 «каждый».", "words": "每课 měi kè каждый урок, подл. · 都 dōu все · 有 yǒu есть, сказ. · 语法 yǔfǎ грамматика (语 язык + 法 закон) · 练习 liànxí упражнения, доп."}, {"hz": "我们已经学了十一课了。", "py": "Wǒmen yǐjīng xuéle shíyī kè le.", "ru": "Мы уже прошли одиннадцать уроков.", "why": "已经…了 «уже» (урок 10).", "words": "我们 подл. · 已经 yǐjīng уже · 学了 xuéle прошли, сказ. · 十一课 shíyī kè одиннадцать уроков (课 урок), доп. · 了 le: уже"}, {"hz": "课文里的人很有意思，有的是学生，有的是老师。", "py": "Kèwén li de rén hěn yǒu yìsi, yǒude shì xuésheng, yǒude shì lǎoshī.", "ru": "Герои текстов интересные: одни студенты, другие преподаватели.", "why": "有的…有的… «одни…, другие…» (урок 9).", "words": "课文里的人 kèwén li de rén люди в текстах (课文 текст + 里 в + 的), подл. · 很有意思 интересные, сказ. · 有的 yǒude одни, подл. · 是 связка · 学生 студенты · 老师 преподаватели"}, {"hz": "要是你想学汉语的话，你应该用这本书。", "py": "Yàoshi nǐ xiǎng xué Hànyǔ dehuà, nǐ yīnggāi yòng zhè běn shū.", "ru": "Если хочешь учить китайский, тебе стоит взять эту книгу.", "why": "要是…的话; 应该 «стоит, следует» (урок 11).", "words": "要是…的话 если · 想学汉语 хочешь учить китайский · 应该 yīnggāi стоит · 用 yòng пользоваться, сказ. · 这本书 доп."}, {"hz": "我们一起学吧！", "py": "Wǒmen yìqǐ xué ba!", "ru": "Давай учить вместе!", "why": "吧 «давай».", "words": "我们 мы, подл. · 一起 вместе · 学 учить, сказ. · 吧 ba давай"}], "qa": [{"q": ["你们用什么课本？", "Nǐmen yòng shénme kèběn?", "Каким учебником вы пользуетесь?"], "a": ["我们用《当代中文》。", "", ""]}, {"q": ["这本书难不难？", "Zhè běn shū nán bu nán?", "Трудная ли книга?"], "a": ["不太难，很有意思。", "Bú tài nán, hěn yǒu yìsi.", ""]}]}], "practice": [{"n": 1, "py": [{"q": "Wǒ yǐqián zài xuéxiào xuéguo Rìyǔ, kěshì xiànzài bù xué le.", "src": "лист, урок 9", "hz": "我以前在学校学过日语，可是现在不学了。", "apy": "", "aru": "Раньше я учил японский в школе, но теперь больше не учу."}, {"q": "Tā zài Zhōngguó zhùguo jǐ nián, duì zhège guójiā hěn shúxī.", "src": "лист, урок 9", "hz": "他在中国住过几年，对这个国家很熟悉。", "apy": "", "aru": "Он несколько лет жил в Китае и хорошо знает эту страну."}, {"q": "Jīntiān tā méi qù shàngbān, yīnwèi zǎoshang tā bú tài shūfu.", "src": "лист, урок 10", "hz": "今天她没去上班，因为早上她不太舒服。", "apy": "", "aru": "Сегодня она не пошла на работу, потому что утром ей было нехорошо."}, {"q": "Tāmen shì shénme shíhou lái de? Shàng ge xīngqī lái de.", "src": "самост., урок 11", "hz": "他们是什么时候来的？上个星期来的。", "apy": "", "aru": "Когда они приехали? На прошлой неделе."}, {"q": "Wǒ duì Zhōngguó lìshǐ hé wénxué hěn gǎn xìngqù.", "src": "самост., урок 11", "hz": "我对中国历史和文学很感兴趣。", "apy": "", "aru": "Я интересуюсь китайской историей и литературой."}], "ru": [{"q": "Говорят, что в следующем месяце он поедет в Пекин.", "src": "тетрадь, урок 9", "hz": "听说他下个月要去北京。", "apy": "Tīngshuō tā xià ge yuè yào qù Běijīng.", "aru": ""}, {"q": "Если у меня будет время, я пойду с тобой.", "src": "тетрадь, урок 9", "hz": "要是我有时间的话，我就陪你去。", "apy": "Yàoshi wǒ yǒu shíjiān dehuà, wǒ jiù péi nǐ qù.", "aru": ""}, {"q": "Одни любят держать собак, другие птичек, а третьи рыбок.", "src": "тетрадь, урок 9", "hz": "有的人喜欢养狗，有的人喜欢养鸟，还有的人喜欢养鱼。", "apy": "Yǒude rén xǐhuan yǎng gǒu, yǒude rén xǐhuan yǎng niǎo, hái yǒude rén xǐhuan yǎng yú.", "aru": ""}, {"q": "Все эти фотографии были сняты во время моего пребывания в Китае.", "src": "тетрадь, урок 11", "hz": "这些照片都是我在中国的时候拍的。", "apy": "Zhèxiē zhàopiàn dōu shì wǒ zài Zhōngguó de shíhou pāi de.", "aru": ""}, {"q": "Можешь дать мне на время ту новую карту, которую ты купил вчера?", "src": "тетрадь, урок 11", "hz": "你昨天买的那张新地图，能不能借我用一下？", "apy": "Nǐ zuótiān mǎi de nà zhāng xīn dìtú, néng bu néng jiè wǒ yòng yíxià?", "aru": ""}]}, {"n": 2, "py": [{"q": "Yàoshi míngtiān yǒu kòngr dehuà, xià kè yǐhòu wǒmen qù kāfēiguǎn ba.", "src": "лист, урок 9", "hz": "要是明天有空儿的话，下课以后我们去咖啡馆吧。", "apy": "", "aru": "Если завтра будет свободное время, давай после занятий сходим в кафе."}, {"q": "Wǒ yǒudiǎnr dānxīn, zhège liànxí wǒ hái méi zuòwán.", "src": "лист, урок 10", "hz": "我有点儿担心，这个练习我还没做完。", "apy": "", "aru": "Я немного волнуюсь: это упражнение я ещё не доделал."}, {"q": "Tā kěnéng zhèngzài shuì jiào ne, nǐ guò yíhuìr zài gěi tā dǎ diànhuà ba.", "src": "лист, урок 10", "hz": "他可能正在睡觉呢，你过一会儿再给他打电话吧。", "apy": "", "aru": "Он, наверное, спит, позвони ему попозже."}, {"q": "Zhè yǐjīng shì wǒ fùmǔqin dì-wǔ cì lái Zhōngguó le.", "src": "самост., урок 11", "hz": "这已经是我父母亲第五次来中国了。", "apy": "", "aru": "Мои родители приезжают в Китай уже в пятый раз."}, {"q": "Xiàle kè, wǒ jiù qù túshūguǎn huán shū.", "src": "самост., урок 11", "hz": "下了课，我就去图书馆还书。", "apy": "", "aru": "Как закончатся занятия, сразу пойду в библиотеку вернуть книгу."}], "ru": [{"q": "Каждый день я встаю в шесть часов утра.", "src": "тетрадь, урок 10", "hz": "我每天早上六点钟起床。", "apy": "Wǒ měi tiān zǎoshang liù diǎn zhōng qǐ chuáng.", "aru": ""}, {"q": "Вчера я купил красную рубашку.", "src": "тетрадь, урок 10", "hz": "昨天我买了一件红衬衫。", "apy": "Zuótiān wǒ mǎile yí jiàn hóng chènshān.", "aru": ""}, {"q": "Автобус ещё не подошёл, мне кажется, лучше всего пойти пешком.", "src": "лист, урок 10", "hz": "公共汽车还没来，我觉得最好走路去。", "apy": "Gōnggòng qìchē hái méi lái, wǒ juéde zuìhǎo zǒu lù qù.", "aru": ""}, {"q": "Ты раньше не бывал в Китае, не так ли? Да, не бывал.", "src": "тетрадь, урок 11", "hz": "你以前没来过中国吧？对，没来过。", "apy": "Nǐ yǐqián méi láiguo Zhōngguó ba? Duì, méi láiguo.", "aru": ""}, {"q": "Их интересует китайская культура.", "src": "тетрадь, урок 11", "hz": "他们对中国文化很感兴趣。", "apy": "Tāmen duì Zhōngguó wénhuà hěn gǎn xìngqù.", "aru": ""}]}]}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  function el(t, a, kids) { var e = document.createElement(t); a = a || {};
+    for (var k in a) { if (k === 'html') e.innerHTML = a[k]; else if (k === 'text') e.textContent = a[k]; else if (k.slice(0,2) === 'on') e.addEventListener(k.slice(2), a[k]); else e.setAttribute(k, a[k]); }
+    (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); }); return e; }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem('hanyu-zachet.' + k); localStorage.setItem('hanyu-zachet.' + k, v); } catch (e) { return null; } }
+
+  /* озвучка */
+  var voice = null;
+  function pickVoice() { try { var vs = speechSynthesis.getVoices(); voice = vs.filter(function (v) { return /zh[-_]CN/i.test(v.lang); })[0] || vs.filter(function (v) { return /^zh/i.test(v.lang); })[0] || null; } catch (e) {} }
+  if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  function clean(t) { return (t || '').replace(/_+/g, '').replace(/[（(][^)）]*[)）]/g, ''); }
+  function say(list) {
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    (Array.isArray(list) ? list : [list]).forEach(function (t) {
+      var u = new SpeechSynthesisUtterance(clean(t)); u.lang = 'zh-CN'; u.rate = 0.85; if (voice) u.voice = voice; speechSynthesis.speak(u);
+    });
+  }
+
+  /* вкладки */
+  var nav = document.getElementById('nav');
+  function show(id) {
+    [].forEach.call(document.querySelectorAll('section'), function (s) { s.classList.toggle('on', s.id === 's-' + id); });
+    [].forEach.call(nav.children, function (b) { b.classList.toggle('on', b.getAttribute('data-s') === id); });
+    store('tab', id);
+  }
+  nav.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.getAttribute('data-s')); });
+  show(store('tab') || 'info');
+
+  /* темы */
+  function phraseEl(p, label) {
+    var box = el('div', {class: 'ph'});
+    var zh = el('div', {class: 'zh hz', text: p.hz});
+    var body = el('div', {style: 'flex:1;min-width:0'}, [
+      zh, el('div', {class: 'py', text: p.py}), el('div', {class: 'ru', text: p.ru}),
+      (p.why || p.words) ? el('details', {class: 'more'}, [el('summary', {text: 'Зачем и слова'}),
+        p.why ? el('div', {html: '<b>Зачем:</b> ' + p.why}) : null,
+        p.words ? el('div', {html: '<b>Слова:</b> ' + p.words}) : null]) : null
+    ]);
+    if (label) zh.appendChild(el('span', {class: 'tag', text: label}));
+    box.appendChild(el('div', {class: 'row'}, [
+      el('div', {class: 'num', text: p.num || ''}), body,
+      el('button', {class: 'say', type: 'button', title: 'Прочитать', text: '▶', onclick: function () { say(p.hz); }})]));
+    zh.addEventListener('click', function () { box.classList.toggle('open'); });
+    box.addEventListener('click', function (e) { if (document.getElementById('topics').classList.contains('recall') && !e.target.closest('button,summary,details')) box.classList.add('open'); });
+    return box;
+  }
+  var tbox = document.getElementById('topics');
+  var commonCard = el('details', {class: 'card topic', open: ''}, [el('summary', {}, [el('span', {class: 'n', text: 'О'}), el('span', {class: 't', text: 'Общие фразы: выучи первыми'})])]);
+  Object.keys(D.common).forEach(function (k) { var p = D.common[k]; p.num = k; commonCard.appendChild(phraseEl(p)); });
+  tbox.appendChild(commonCard);
+  D.topics.forEach(function (t) {
+    var card = el('details', {class: 'card topic'});
+    card.appendChild(el('summary', {}, [el('span', {class: 'n', text: t.n + '.'}), el('span', {}, [el('span', {class: 't', text: t.t}), el('span', {class: 'q hz', text: t.hz + ' ' + t.py})])]));
+    var all = [];
+    if (t.note) card.appendChild(el('p', {class: 'cap', text: t.note}));
+    card.appendChild(el('div', {class: 'ctl', style: 'margin-top:10px'}, [el('button', {class: 'btn sm', type: 'button', text: '▶ вся тема', onclick: function () { say(all); }})]));
+    t.items.forEach(function (it, i) {
+      var p = it.ref ? Object.assign({}, D.common[it.ref]) : Object.assign({}, it);
+      p.num = (i + 1) + '';
+      all.push(p.hz);
+      card.appendChild(phraseEl(p, it.ref ? 'общая ' + it.ref : ''));
+    });
+    if (t.qa.length) {
+      var qa = el('div', {class: 'qa'}, [el('h3', {text: 'Вопросы и ответы'})]);
+      t.qa.forEach(function (x) {
+        qa.appendChild(el('div', {class: 'q'}, [
+          el('div', {class: 'row'}, [el('div', {style: 'flex:1'}, [el('div', {class: 'zh hz', style: 'font-size:20px', text: x.q[0]}), el('div', {class: 'py', text: x.q[1]}), el('div', {class: 'ru', text: x.q[2]})]),
+            el('button', {class: 'say', type: 'button', text: '▶', onclick: function () { say(x.q[0]); }})]),
+          el('div', {class: 'a'}, [el('span', {class: 'hz', text: '→ ' + x.a[0] + ' '}), el('span', {class: 'py', text: x.a[1] + ' '}), el('span', {class: 'ru', text: x.a[2]})])]));
+      });
+      card.appendChild(qa);
+    }
+    tbox.appendChild(card);
+  });
+  function opt(id, cls, inv) {
+    var c = document.getElementById(id), v = store(id);
+    if (v !== null) c.checked = v === '1';
+    function apply() { tbox.classList.toggle(cls, inv ? !c.checked : c.checked); store(id, c.checked ? '1' : '0'); }
+    c.addEventListener('change', apply); apply();
+  }
+  opt('opt-py', 'hidepy', true); opt('opt-ru', 'hideru', true); opt('opt-recall', 'recall', false);
+
+  /* письмо */
+  var wbox = document.getElementById('write'), vbox = document.getElementById('vars'), cur = +(store('var') || 1);
+  var ear = document.getElementById('opt-ear');
+  if (store('ear') === '1') ear.checked = true;
+  ear.addEventListener('change', function () { store('ear', ear.checked ? '1' : '0'); wbox.classList.toggle('ear', ear.checked); });
+  wbox.classList.toggle('ear', ear.checked);
+  function score() {
+    var ok = wbox.querySelectorAll('.item.ok').length, all = wbox.querySelectorAll('.item').length;
+    document.getElementById('score').textContent = 'Вариант ' + cur + ': отмечено верно ' + ok + ' из ' + all;
+  }
+  function itemEl(it, kind, i) {
+    var box = el('div', {class: 'item'});
+    var prompt = kind === 'py'
+      ? el('div', {class: 'prompt'}, [el('span', {class: 'pyq', text: it.q})])
+      : el('div', {class: 'prompt', text: it.q});
+    var ans = el('div', {class: 'ans'}, [el('div', {class: 'zh hz', text: it.hz}),
+      el('div', {class: kind === 'py' ? 'ru' : 'py', text: kind === 'py' ? it.aru : it.apy})]);
+    var btns = el('div', {class: 'ctl', style: 'margin:8px 0 0'}, [
+      kind === 'py' ? el('button', {class: 'btn sm', type: 'button', text: '▶ прослушать', onclick: function () { say(it.hz); }}) : null,
+      el('button', {class: 'btn sm acc', type: 'button', text: 'Показать ответ', onclick: function () { box.classList.add('show'); }})]);
+    var mark = el('div', {class: 'mark'}, [
+      el('button', {class: 'btn sm', type: 'button', text: '✓ верно', onclick: function () { box.classList.remove('no'); box.classList.add('ok'); score(); }}),
+      el('button', {class: 'btn sm', type: 'button', text: '✗ ошибка', onclick: function () { box.classList.remove('ok'); box.classList.add('no'); score(); }})]);
+    box.appendChild(el('div', {class: 'row'}, [el('div', {class: 'num', text: (i + 1) + '.'}), el('div', {style: 'flex:1'}, [prompt, el('div', {class: 'src', text: it.src}), btns, ans, mark])]));
+    return box;
+  }
+  function drawWrite() {
+    var v = D.practice.filter(function (x) { return x.n === cur; })[0] || D.practice[0];
+    cur = v.n; store('var', cur);
+    vbox.innerHTML = '';
+    D.practice.forEach(function (x) { vbox.appendChild(el('button', {class: 'btn' + (x.n === cur ? ' acc' : ''), type: 'button', text: 'Вариант ' + x.n, onclick: function () { cur = x.n; drawWrite(); }})); });
+    wbox.innerHTML = '';
+    var c1 = el('div', {class: 'card'}, [el('h3', {text: '5 предложений: записать иероглифами'})]);
+    v.py.forEach(function (it, i) { c1.appendChild(itemEl(it, 'py', i)); });
+    var c2 = el('div', {class: 'card'}, [el('h3', {text: '5 предложений: перевести с русского'})]);
+    v.ru.forEach(function (it, i) { c2.appendChild(itemEl(it, 'ru', i)); });
+    wbox.appendChild(c1); wbox.appendChild(c2);
+    score();
+  }
+  drawWrite();
+})();
+</script>
+</body>
+</html>
