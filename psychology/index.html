@@ -233,7 +233,7 @@ audio{max-width:100%;width:100%;margin:12px 0}
 </style>
 
 <header>
-  <h1>Китайский · психология <span id="vtag" style="font-size:11px;color:#98a1aa">v1</span></h1>
+  <h1>Китайский · психология <span id="vtag" style="font-size:11px;color:#98a1aa">v1</span> <a href="../index.html" style="font-size:13px;margin-left:8px;color:var(--dim);text-decoration:none">Тренажёр</a> <a href="../kurs.html" style="font-size:13px;margin-left:6px;color:var(--dim);text-decoration:none">Курс</a> <a href="../zachet.html" style="font-size:13px;margin-left:6px;color:var(--acc);text-decoration:none">Зачёт →</a></h1>
   <div class="chips" id="lessons"></div>
   <div class="source-note">Урок 1 · Что такое психология? · с.7–13</div>
 </header>
@@ -933,6 +933,10 @@ for(const ex of DATA.homework){
    sel.innerHTML='<option value="">Выбери существительное</option>'+ex.right.map((x,j)=>`<option value="${j}">${String.fromCharCode(1072+j)}) ${esc(x.z)} · ${esc(x.p)}</option>`).join("");
    sel.value=hwStore("2-"+i).choice??"";sel.onchange=()=>hwSave("2-"+i,{choice:sel.value});box.appendChild(sel);block.appendChild(box);
   });
+ }else if(ex.kind==="gaps"){
+  const btn=document.createElement("button");btn.className="act";btn.type="button";btn.textContent="Открыть пропуски выше ↑";
+  btn.onclick=()=>{$("tk-mode-all").click();$("tk-modes").scrollIntoView({behavior:"smooth"});};
+  block.appendChild(btn);
  }else if(ex.kind==="essay"){
   const box=document.createElement("div");box.className="hw-item";addDraft(box,"9-0","Твоё короткое эссе");addReveal(box,"подсказка",esc(ex.hint));block.appendChild(box);
  }else{
